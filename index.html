@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScreenNarrator AI | Narrações de Vídeo por IA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#120458',
+                        secondary: '#7928CA',
+                        accent: '#00F59E',
+                        dark: '#0A041C',
+                        light: '#F8F9FA',
+                        neonPurple: '#D83FFC',
+                        neonGreen: '#00FF9D'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .glass {
+                background: rgba(255, 255, 255, 0.05);
+                backdrop-filter: blur(12px);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            .text-neon-purple {
+                text-shadow: 0 0 8px #D83FFC, 0 0 15px #D83FFC;
+            }
+            .text-neon-green {
+                text-shadow: 0 0 8px #00FF9D, 0 0 15px #00FF9D;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans bg-dark text-light overflow-x-hidden">
+    <!-- Botão de Suporte Fixo -->
+    <a href="https://wa.me/5598987784079" target="_blank" class="fixed bottom-6 right-6 z-50 glass p-4 rounded-full shadow-lg hover:scale-110 transition-all">
+        <i class="fa fa-whatsapp text-neon-green text-2xl"></i>
+    </a>
+
+    <!-- Menu Navegação -->
+    <header class="fixed w-full z-40 glass">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-neon-purple">ScreenNarrator AI</h1>
+            
+            <!-- Menu Desktop -->
+            <nav class="hidden md:flex gap-8">
+                <a href="#home" class="hover:text-neon-green transition-colors">Home</a>
+                <a href="#enviar-video" class="hover:text-neon-green transition-colors">Enviar Vídeo</a>
+                <a href="#transcrever-audio" class="hover:text-neon-green transition-colors">Transcrever Áudio</a>
+                <a href="#planos" class="hover:text-neon-green transition-colors">Planos</a>
+                <a href="#suporte" class="hover:text-neon-green transition-colors">Suporte</a>
+                <a href="#" id="loginBtn" class="hover:text-neon-green transition-colors">Login</a>
+                <a href="#" id="dashboardBtn" class="hover:text-neon-green transition-colors hidden">Painel</a>
+            </nav>
+
+            <!-- Menu Mobile -->
+            <button class="md:hidden text-neon-purple text-xl" id="menuToggle">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+
+        <div class="md:hidden hidden glass" id="mobileMenu">
+            <div class="container mx-auto px-4 py-3 flex flex-col gap-4">
+                <a href="#home" class="py-2 hover:text-neon-green transition-colors">Home</a>
+                <a href="#enviar-video" class="py-2 hover:text-neon-green transition-colors">Enviar Vídeo</a>
+                <a href="#transcrever-audio" class="py-2 hover:text-neon-green transition-colors">Transcrever Áudio</a>
+                <a href="#planos" class="py-2 hover:text-neon-green transition-colors">Planos</a>
+                <a href="#suporte" class="py-2 hover:text-neon-green transition-colors">Suporte</a>
+                <a href="#" id="loginBtnMobile" class="py-2 hover:text-neon-green transition-colors">Login</a>
+                <a href="#" id="dashboardBtnMobile" class="py-2 hover:text-neon-green transition-colors hidden">Painel</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Página Inicial -->
+    <section id="home" class="pt-36 pb-20 px-4 bg-gradient-to-br from-primary/50 to-secondary/30">
+        <div class="container mx-auto text-center">
+            <h2 class="text-[clamp(2.5rem,5vw,4rem)] font-bold leading-tight mb-6 text-neon-purple">
+                Transforme gravações de tela em narrações profissionais com IA
+            </h2>
+            <p class="text-lg text-gray-300 mb-10 max-w-3xl mx-auto">
+                Envie seu vídeo, e a IA cria uma narração em português explicando cada clique, cada ação e cada etapa do tutorial. Perfeito para Reels, TikTok e Shorts.
+            </p>
+            <div class="flex flex-wrap gap-4 justify-center mb-16">
+                <button class="bg-accent text-dark px-8 py-4 rounded-xl font-medium hover:bg-accent/80 transition-all transform hover:scale-105 shadow-lg shadow-accent/20">
+                    Começar grátis
+                </button>
+                <button class="glass px-8 py-4 rounded-xl font-medium hover:border-neon-purple hover:text-neon-purple transition-all">
+                    Ver planos
+                </button>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <div class="glass p-8 rounded-xl hover:scale-105 transition-transform">
+                    <i class="fa fa-upload text-neon-green text-4xl mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Envie seu vídeo</h3>
+                    <p class="text-gray-300">Aceitamos MP4, MOV, gravações de tela, MP3 e WAV.</p>
+                </div>
+                <div class="glass p-8 rounded-xl hover:scale-105 transition-transform">
+                    <i class="fa fa-eye text-neon-green text-4xl mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">IA analisa a tela</h3>
+                    <p class="text-gray-300">Identifica cliques, botões, ações e todos os detalhes do que está acontecendo.</p>
+                </div>
+                <div class="glass p-8 rounded-xl hover:scale-105 transition-transform">
+                    <i class="fa fa-file-text text-neon-green text-4xl mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Receba a narração pronta</h3>
+                    <p class="text-gray-300">Texto em português, estilo tutorial, com legenda e hashtags prontas para usar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Como Funciona -->
+    <section class="py-20 px-4 bg-dark">
+        <div class="container mx-auto">
+            <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold text-center mb-12 text-neon-purple">Como funciona</h2>
+            <div class="max-w-3xl mx-auto space-y-6">
+                <div class="glass p-6 rounded-xl">
+                    <h3 class="text-xl font-bold mb-2 text-neon-green">1. Faça upload do arquivo</h3>
+                    <p class="text-gray-300">Arraste e solte ou selecione seu vídeo ou áudio. Aceitamos todos os formatos mais comuns.</p>
+                </div>
+                <div class="glass p-6 rounded-xl">
+                    <h3 class="text-xl font-bold mb-2 text-neon-green">2. Inteligência Artificial analisa</h3>
+                    <p class="text-gray-300">Nossa IA identifica cada ação, botão, clique e movimento na tela, além de transcrever áudios com precisão.</p>
+                </div>
+                <div class="glass p-6 rounded-xl">
+                    <h3 class="text-xl font-bold mb-2 text-neon-green">3. Receba o resultado em segundos</h3>
+                    <p class="text-gray-300">Texto completo, organizado, pronto para copiar, editar ou baixar, com tudo o que você precisa para seus conteúdos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Planos -->
+    <section id="planos" class="py-20 px-4 bg-gradient-to-br from-primary/50 to-secondary/30">
+        <div class="container mx-auto">
+            <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold text-center mb-12 text-neon-purple">Nossos Planos</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Plano Grátis -->
+                <div class="glass p-8 rounded-xl border-2 border-transparent hover:border-gray-500 transition-all">
+                    <h3 class="text-2xl font-bold mb-2">Plano Grátis</h3>
+                    <p class="text-3xl font-bold mb-6 text-neon-green">R$ 0 <span class="text-sm text-gray-400">/sempre</span></p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-start gap-2"><i class="fa fa-check text-neon-green mt-1"></i> 50 créditos totais</li>
+                        <li class="flex items-start gap-2"><i class="fa fa-check text-neon-green mt-1"></i> 5 créditos por narração</li>
+                        <li class="flex items-start gap-2"><i class="fa fa-check text-neon-green mt-1"></i> Transcrição de áudio</li>
+                        <li class="flex items-start gap-2"><i class="fa fa-times text-red-400 mt-1"></i> Marca d’água no resultado</li>
+                        <li class="flex items-start gap-2"><i class="fa fa-times text-red-400 mt-1"></i> Sem renovação automática</li>
+                    </ul>
+                    <button class="w-full py-3 rounded-xl bg-gray-700 hover:bg-gray-600 transition-colors font-medium">Começar Grátis</button>
+                </div>
+
+                <!-- Plano Pro -->
+                <div class="glass p-8 rounded-xl border-2 border-neon-purple transform scale-105 shadow-lg shadow-neon-purple/20 relative">
+                    <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-neon-purple text-white text-xs py-1 px-4 rounded-full">MAIS POPULAR</span>
+                    <h3 class="text-2xl font-bold mb-2">Plano Pro</h3>
+                    <p class="text-3xl font-bold mb-6 text-neon-green">R$ 19,90 <span class="text-sm text-gray-400">/mês</span></p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-start gap-2"><i class="fa fa-check text-neon-green mt-1"></i> 150 créditos por mês</li>
+                        <li class="flex items-start gap-2"><i class="fa fa-check text-neon-green mt-1"></i> 2 créditos por narração</li>
+                        <li class="flex items-start gap-2"><i class="fa fa-check text-neon-green mt-1"></i> Sem marca d’água</li>
+                        <li class="flex items-start gap-2"><i class="fa fa-check text-neon-green mt-1"></i> Narrações de qualidade superior</li>
+                        <li class="flex items-start gap-2"><i class="fa fa-check text-neon-green mt-1"></i> Suporte prioritário</li>
+                    </ul>
+                    <button class="w-full py-3 rounded-xl bg-neon-purple hover:bg-neon-purple/80 transition-colors font-medium" onclick="mostrarPix('pro')">Assinar Agora</button>
+                </div>
+
+                <!-- Plano Premium -->
+                <div class="glass p-8 rounded-xl border-2 border-transparent hover:border-accent transition-all">
+                    <h3 class="text-2xl font-bold mb-2">Plano Premium</h3>
+                    <p class="text-3xl font-bold mb-6 text-neon-green">R$ 25,40 <span class="text-sm text-gray-400">/mês</span></p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-start gap-2"><i class="fa fa-check text-neon-green mt-1"></i> Uso ILIMITADO</li>
+                        <li class="flex items-start gap-2"><i class="fa fa-check text-neon-green mt-1"></i> Não consome créditos</li>
+                        <li class="flex items-start gap-2"><i class="fa fa-check text-neon-green mt-1"></i> Sem marca d’água</li>
+                        <li class="flex items-start gap-2"><i class="fa fa-check text-neon-green mt-1"></i> Acesso a todas as funções</li>
+                        <li class="flex items-start gap-2"><i class="fa fa-check text-neon-green mt-1"></i> Atendimento VIP</li>
+                    </ul>
+                    <button class="w-full py-3 rounded-xl bg-accent text-dark hover:bg-accent/80 transition-colors font-medium" onclick="mostrarPix('premium')">Assinar Agora</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de Pix -->
+    <div class="fixed inset-0 z-50 flex items-center justify-center hidden" id="modalPix">
+        <div class="absolute inset-0 bg-black/70" onclick="fecharPix()"></div>
+        <div class="glass p-8 rounded-xl w-full max-w-md relative">
+            <button class="absolute top-4 right-4 text-gray-400 hover:text-white" onclick="fecharPix()"><i class="fa fa-times"></i></button>
+            <h3 class="text-xl font-bold mb-4 text-neon-purple" id="tituloPix">Pagamento Plano</h3>
+            <p class="mb-4">Valor: <span id="valorPix" class="font-bold text-neon-green"></span></p>
+            <div class="bg-dark p-4 rounded-lg mb-4 break-all" id="codigoPix"></div>
+            <button class="w-full py-3 rounded-xl bg-neon-purple hover:bg-neon-purple/80 transition-colors font-medium mb-3" onclick="copiarCodigoPix()">Copiar Código Pix</button>
+            <p class="text-sm text-gray-300 text-center">Após o pagamento, envie o comprovante para o suporte para ativação do seu plano.</p>
+        </div>
+    </div>
+
+    <!-- Área de Login -->
+    <div class="fixed inset-0 z-50 flex items-center justify-center hidden" id="modalLogin">
+        <div class="absolute inset-0 bg-black/70" onclick="fecharLogin()"></div>
+        <div class="glass p-8 rounded-xl w-full max-w-md relative">
+            <button class="absolute top-4
